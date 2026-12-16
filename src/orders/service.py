@@ -15,3 +15,6 @@ class OrderService:
     async def describe_item(self, sku: str) -> dict:
         item = await self._inventory.get_item(sku)
         return {"sku": sku, "name": item["name"]}
+
+    async def recent_orders(self, customer_id: str) -> list[dict]:
+        return await self._orders.list_for_customer(customer_id, limit=20)
