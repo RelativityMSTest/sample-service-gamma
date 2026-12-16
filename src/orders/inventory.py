@@ -11,3 +11,8 @@ class InventoryClient:
         response = await self._client.get(f"/items/{sku}")
         response.raise_for_status()
         return response.json()
+
+    async def get_stock_level(self, sku: str, warehouse: str) -> int:
+        response = await self._client.get(f"/items/{sku}/stock", params={"warehouse": warehouse})
+        response.raise_for_status()
+        return response.json()["level"]
