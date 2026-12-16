@@ -15,3 +15,6 @@ class OrderService:
     async def describe_item(self, sku: str) -> dict:
         item = await self._inventory.get_item(sku)
         return {"sku": sku, "name": item["name"]}
+
+    async def is_in_stock(self, sku: str, warehouse: str) -> bool:
+        return await self._inventory.get_stock_level(sku, warehouse) > 0
